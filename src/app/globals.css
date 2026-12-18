@@ -27,6 +27,7 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --text-color-destructive: var(--destructive-text);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -47,6 +48,7 @@
   --color-status-warning: var(--status-warning);
   --color-status-serious: var(--status-serious);
   --color-status-critical: var(--status-critical);
+  --text-color-status-critical: var(--destructive-text);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -59,73 +61,98 @@
 /* ============================================================
  * THEMING — DIGIPTAL Brand Architecture
  *
- *   1. MODE   (light / dark)  → neutral surfaces (Ocean & Bone).
- *   2. ACCENT (digiptal / …)  → primary color (Aqua #1FCCEA default).
+ *   1. MODE   (light / dark)  → neutral surfaces.
+ *   2. ACCENT (digiptal / …)  → primary color.
+ *
+ * Brand palette (everything else is a mix of these five):
+ *   principal #00345d · negro #161920 · blanco #e6e8ed
+ *   CTA #9bb4e8 · gris UX #2e3845
+ *   Main gradient: #00345d → #161920 (--brand-gradient)
+ *
+ * CTA is for dark surfaces only (1.70:1 on blanco); light mode uses
+ * principal instead. Gris on principal is 1.07:1, so gray surfaces
+ * sit on negro or carry a translucent light border.
  * ============================================================ */
 
 /* ---- MODE: neutral surfaces ---- */
 
 :root,
 html[data-mode="dark"] {
-  --background: #010C28;
-  --foreground: #E8E4DF;
-  --card: #0A1226;
-  --card-2: #011846;
-  --card-foreground: #E8E4DF;
-  --popover: #0A1226;
-  --popover-foreground: #E8E4DF;
-  --secondary: #011846;
-  --secondary-foreground: #E8E4DF;
-  --muted: #01184680;
-  --muted-foreground: #D6DBE3;
-  --accent: #011846;
-  --accent-foreground: #1FCCEA;
+  --background: #161920;
+  --foreground: #e6e8ed;
+  --card: #2e3845;
+  --card-2: #37414d; /* gris + 5% blanco */
+  --card-foreground: #e6e8ed;
+  --popover: #2e3845;
+  --popover-foreground: #e6e8ed;
+  --secondary: #37414d;
+  --secondary-foreground: #e6e8ed;
+  --muted: #222832; /* gris + 50% negro: inset fields and hovers on cards */
+  --muted-foreground: #caced4; /* blanco + 15% gris */
+  --accent: #37414d;
+  --accent-foreground: #9bb4e8;
   --destructive: #EF4444;
-  --border: rgba(255, 255, 255, 0.16);
-  --input: rgba(255, 255, 255, 0.16);
-  --chart-2: #0084D5;
-  --chart-3: #12A9C4;
-  --chart-4: #087A99;
-  --chart-5: #0A3D91;
+  /* Red text only: #EF4444 reads at 3.16:1 on gris cards, this at 6.2:1.
+     Fills, borders and status dots keep the saturated red. */
+  --destructive-text: #ffa2a2;
+  --border: rgba(230, 232, 237, 0.16);
+  --input: rgba(230, 232, 237, 0.16);
+  /* Series alternate lightness so neighbors stay apart (≥3:1 on cards). */
+  --chart-2: #6285b5; /* CTA + 37% principal */
+  --chart-3: #e6e8ed;
+  --chart-4: #a6aab2; /* gris + 65% blanco */
+  --chart-5: #c4d1eb; /* CTA + 55% blanco */
   --radius: 0.75rem;
-  --sidebar: #010E2C;
-  --sidebar-foreground: #E8E4DF;
-  --sidebar-accent: #011846;
-  --sidebar-accent-foreground: #1FCCEA;
-  --sidebar-border: rgba(255, 255, 255, 0.12);
+  --brand-gradient: linear-gradient(90deg, #00345d, #161920);
+  --sidebar: #2e3845;
+  --sidebar-foreground: #e6e8ed;
+  --sidebar-accent: #37414d;
+  --sidebar-accent-foreground: #9bb4e8;
+  --sidebar-border: rgba(230, 232, 237, 0.12);
   --status-good: #22C55E;
   --status-warning: #fab219;
   --status-serious: #ec835a;
   --status-critical: #EF4444;
 }
 
+/* Dark only (:root above also reaches light mode). */
+html[data-mode="dark"] {
+  /* Tailwind reds used as error text, one step lighter in dark mode. */
+  --color-red-300: #ffc9c9;
+  --color-red-400: #ffa2a2;
+  --color-rose-400: #ffa1ad;
+}
+
 html[data-mode="light"] {
-  --background: #F7F5F1;
-  --foreground: #131B2E;
+  --background: #e6e8ed;
+  --foreground: #161920;
+  /* Pure white is neutral elevation over the blanco page, not a brand color. */
   --card: #FFFFFF;
-  --card-2: #F3F4F6;
-  --card-foreground: #131B2E;
+  --card-2: #e6e8ed;
+  --card-foreground: #161920;
   --popover: #FFFFFF;
-  --popover-foreground: #131B2E;
-  --secondary: #F3F4F6;
-  --secondary-foreground: #131B2E;
-  --muted: #E8E4DF;
-  --muted-foreground: #4A5468;
-  --accent: #E8E4DF;
-  --accent-foreground: #087A99;
+  --popover-foreground: #161920;
+  --secondary: #e6e8ed;
+  --secondary-foreground: #161920;
+  --muted: #d7dae0; /* blanco + 8% gris */
+  --muted-foreground: #4a525e; /* gris + 15% blanco */
+  --accent: #d7dae0;
+  --accent-foreground: #00345d;
   --destructive: #DC2626;
-  --border: rgba(19, 27, 46, 0.14);
-  --input: rgba(19, 27, 46, 0.14);
-  --chart-2: #0A3D91;
-  --chart-3: #0084D5;
-  --chart-4: #087A99;
-  --chart-5: #12A9C4;
+  --destructive-text: #DC2626;
+  --border: rgba(22, 25, 32, 0.14);
+  --input: rgba(22, 25, 32, 0.14);
+  --chart-2: #6587b7; /* principal + 65% CTA */
+  --chart-3: #161920;
+  --chart-4: #6e7680; /* gris + 35% blanco */
+  --chart-5: #36618e; /* principal + 35% CTA */
   --radius: 0.75rem;
+  --brand-gradient: none; /* the black logo needs a light surface */
   --sidebar: #FFFFFF;
-  --sidebar-foreground: #131B2E;
-  --sidebar-accent: #F3F4F6;
-  --sidebar-accent-foreground: #087A99;
-  --sidebar-border: rgba(19, 27, 46, 0.12);
+  --sidebar-foreground: #161920;
+  --sidebar-accent: #e6e8ed;
+  --sidebar-accent-foreground: #00345d;
+  --sidebar-border: rgba(22, 25, 32, 0.12);
   --status-good: #16A34A;
   --status-warning: #946100;
   --status-serious: #c2532a;
@@ -142,31 +169,40 @@ html[data-mode="light"] .logo-on-dark {
 
 :root,
 html[data-theme="digiptal"] {
-  --primary: #1FCCEA;
-  --primary-foreground: #010C28;
-  --primary-hover: #7FE3F3;
-  --primary-soft: rgba(31, 204, 234, 0.12);
-  --primary-soft-2: rgba(31, 204, 234, 0.22);
-  --ring: #1FCCEA;
-  --chart-1: #1FCCEA;
-  --sidebar-primary: #1FCCEA;
-  --sidebar-primary-foreground: #010C28;
-  --sidebar-ring: #1FCCEA;
+  --primary: #9bb4e8;
+  --primary-foreground: #161920;
+  --primary-hover: #b9c9ea;
+  --primary-soft: rgba(155, 180, 232, 0.12);
+  --primary-soft-2: rgba(155, 180, 232, 0.22);
+  --ring: #9bb4e8;
+  --chart-1: #9bb4e8;
+  --sidebar-primary: #9bb4e8;
+  --sidebar-primary-foreground: #161920;
+  --sidebar-ring: #9bb4e8;
 }
 
-/* Brand cyan reads at ~1.8:1 on light surfaces; use a deeper cyan there
-   (≥5.1:1 on white, #F7F5F1 and #F3F4F6; white text on it is 5.7:1). */
+/* CTA reads at 1.70:1 on blanco; light mode uses principal
+   (12.7:1 on white, 10.4:1 on blanco and for blanco text on it). */
 html[data-mode="light"][data-theme="digiptal"] {
-  --primary: #06708D;
-  --primary-foreground: #FFFFFF;
-  --primary-hover: #055C74;
-  --primary-soft: rgba(6, 112, 141, 0.10);
-  --primary-soft-2: rgba(6, 112, 141, 0.18);
-  --ring: #06708D;
-  --chart-1: #06708D;
-  --sidebar-primary: #06708D;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-ring: #06708D;
+  --primary: #00345d;
+  --primary-foreground: #e6e8ed;
+  --primary-hover: #0a2842;
+  --primary-soft: rgba(0, 52, 93, 0.10);
+  --primary-soft-2: rgba(0, 52, 93, 0.18);
+  --ring: #00345d;
+  --chart-1: #00345d;
+  --sidebar-primary: #00345d;
+  --sidebar-primary-foreground: #e6e8ed;
+  --sidebar-ring: #00345d;
+}
+
+/* On gris cards, CTA text needs a tint of 12% or less and full opacity to
+   stay ≥4.5:1; the 15–20% tints and 80% hover used in components do not. */
+html[data-mode="dark"][data-theme="digiptal"] .text-primary:is(.bg-primary\/15, .bg-primary\/20) {
+  background-color: var(--primary-soft);
+}
+html[data-mode="dark"][data-theme="digiptal"] .hover\:text-primary\/80:hover {
+  color: var(--primary-hover);
 }
 
 html[data-theme="violet"] {

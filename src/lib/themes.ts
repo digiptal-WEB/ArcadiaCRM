@@ -72,7 +72,7 @@ export const THEMES: ReadonlyArray<ThemeMeta> = [
     id: "digiptal",
     name: "DIGIPTAL",
     tagline: "Identidad oficial DIGIPTAL — Océano profundo y acento Aqua.",
-    swatch: "#1FCCEA",
+    swatch: "#9bb4e8",
   },
   {
     id: "violet",
