@@ -17,6 +17,9 @@ export default defineConfig({
       ENCRYPTION_KEY:
         "0000000000000000000000000000000000000000000000000000000000000000",
       META_APP_SECRET: "test-meta-app-secret",
+      // Tests assert English output; without this, number formatting follows
+      // the language of the machine running them.
+      NEXT_PUBLIC_APP_LOCALE: "en",
     },
     clearMocks: true,
   },

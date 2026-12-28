@@ -111,7 +111,7 @@ export async function POST(request: Request) {
   // From here on the lead is safe: any failure still answers 200.
   try {
     // The WhatsApp bot's master switch doesn't govern this form.
-    const config = await loadAiConfig(db, accountId, { requireActive: false })
+    const config = await loadAiConfig(accountId, { requireActive: false })
     if (!config || config.provider !== 'anthropic') {
       throw new AiError('An Anthropic key is required', { code: 'not_configured' })
     }
