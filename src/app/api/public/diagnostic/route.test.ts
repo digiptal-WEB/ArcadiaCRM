@@ -24,6 +24,8 @@ function fakeDb() {
             : { data: { id: `${table}-1` }, error: null }
         }
         if (table === 'whatsapp_config') return { data: { user_id: 'user-1' }, error: null }
+        // addContactTags checks that the contact belongs to the account.
+        if (table === 'contacts') return { data: { id: 'contacts-1' }, error: null }
         return { data: null, error: null }
       }
       const q: Record<string, unknown> = {
